@@ -51,6 +51,7 @@ export type Publication = {
 	title: string;
 	authors: string;
 	venue: string;
+	url?: string;
 	note?: string;
 };
 
@@ -60,35 +61,40 @@ export const publications: Publication[] = [
 		year: '2024',
 		title: 'Low-weight codewords in cyclic codes',
 		authors: 'José Gustavo Coelho; Fabio Enrique Brochero Martínez',
-		venue: 'Designs, Codes and Cryptography'
+		venue: 'Designs, Codes and Cryptography, vol. 93(5), 2025 (online 2024)',
+		url: 'https://doi.org/10.1007/s10623-024-01547-y'
 	},
 	{
 		type: 'Journal article',
 		year: '2024',
 		title: 'Counting roots of fully triangular polynomials over finite fields',
 		authors: 'José Gustavo Coelho; Fabio Enrique Brochero Martínez',
-		venue: 'Finite Fields and Their Applications, vol. 94, 102345'
+		venue: 'Finite Fields and Their Applications, vol. 94, 102345',
+		url: 'https://doi.org/10.1016/j.ffa.2023.102345'
 	},
 	{
 		type: 'Preprint',
 		year: '2024',
 		title: 'Solutions of full equations related to diagonal equations',
 		authors: 'José Gustavo Coelho',
-		venue: 'arXiv'
+		venue: 'arXiv',
+		url: 'https://arxiv.org/abs/2403.13133'
 	},
 	{
 		type: 'Preprint',
 		year: '2024',
 		title: 'Low-weight codewords in cyclic codes',
 		authors: 'José Gustavo Coelho; Fabio Enrique Brochero Martínez',
-		venue: 'arXiv'
+		venue: 'arXiv',
+		url: 'https://arxiv.org/abs/2407.18398'
 	},
 	{
 		type: 'Preprint',
 		year: '2024',
 		title: 'Counting roots of fully triangular polynomials over finite fields',
 		authors: 'José Gustavo Coelho; Fabio Enrique Brochero Martínez',
-		venue: 'arXiv'
+		venue: 'arXiv',
+		url: 'https://arxiv.org/abs/2308.01435'
 	},
 	{
 		type: 'PhD thesis',
@@ -96,6 +102,7 @@ export const publications: Publication[] = [
 		title: 'Diophantine equations over finite fields and applications',
 		authors: 'José Gustavo Coelho',
 		venue: 'Universidade Federal de Minas Gerais (UFMG)',
+		url: 'https://hdl.handle.net/1843/76804',
 		note: 'Advisor: Prof. Dr. Fabio Enrique Brochero Martínez'
 	}
 ];

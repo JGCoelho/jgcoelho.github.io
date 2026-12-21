@@ -4,7 +4,11 @@ import { browser } from '$app/environment';
 function createTheme() {
   let currentTheme;
   if (browser) {
-    currentTheme = localStorage.getItem('theme-preference') || 'auto';
+    try {
+      currentTheme = localStorage.getItem('theme-preference') || 'auto';
+    } catch {
+      currentTheme = 'auto';
+    }
   }
 
   const { subscribe, set } = writable<string>(currentTheme);
@@ -13,7 +17,11 @@ function createTheme() {
     subscribe,
     set: (value: string) => {
       if (browser) {
-        localStorage.setItem('theme-preference', value);
+        try {
+          localStorage.setItem('theme-preference', value);
+        } catch {
+          // Ignore storage errors (private mode / blocked storage).
+        }
         document.firstElementChild?.setAttribute('data-theme', value);
       }
       set(value);

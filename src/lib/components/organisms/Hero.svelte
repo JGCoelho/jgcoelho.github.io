@@ -17,11 +17,11 @@
 			<Button href="#publications" color="secondary" style="understated">Publications</Button>
 		</div>
 		<p class="affiliation">{profile.affiliation}</p>
-		<div class="keywords" aria-label="Research keywords">
-			<span>Finite fields</span>
-			<span>Number theory</span>
-			<span>Coding theory</span>
-			<span>Cryptography</span>
+		<div class="keywords" role="list" aria-label="Research keywords">
+			<span role="listitem">Finite fields</span>
+			<span role="listitem">Number theory</span>
+			<span role="listitem">Coding theory</span>
+			<span role="listitem">Cryptography</span>
 		</div>
 	</div>
 </section>

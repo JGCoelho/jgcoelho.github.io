@@ -2,7 +2,7 @@
 	export let animated = true;
 </script>
 
-<div class="logo" class:animated aria-label="José Gustavo Coelho — home">
+<div class="logo" class:animated>
 	<span class="monogram" aria-hidden="true">JG</span>
 	<span class="name">José Gustavo Coelho</span>
 </div>

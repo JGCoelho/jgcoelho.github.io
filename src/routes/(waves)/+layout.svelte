@@ -4,10 +4,13 @@
 	import Footer from '$lib/components/organisms/Footer.svelte';
 
 	import { description, image, keywords, title, siteBaseUrl } from '$lib/data/meta';
+	import { page } from '$app/stores';
 </script>
 
 <svelte:head>
-	<link rel="canonical" href={siteBaseUrl} />
+	{#if $page.url.pathname === '/'}
+		<link rel="canonical" href={siteBaseUrl} />
+	{/if}
 	<meta name="author" content="José Gustavo Coelho" />
 	<meta name="keywords" content={keywords.join(', ')} />
 
@@ -35,7 +38,7 @@
 
 <Header />
 
-<main id="main-content">
+<main id="main-content" tabindex="-1">
 	<slot />
 </main>
 

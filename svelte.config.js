@@ -12,8 +12,11 @@ const extensions = ['.svelte', '.md'];
 const config = {
 	kit: {
 		adapter: adapter(),
+		paths: {
+			relative: false
+		},
 		prerender: {
-			handleHttpError: 'warn'
+			handleHttpError: 'fail'
 		}
 	},
 	preprocess: [

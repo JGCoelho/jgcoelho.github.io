@@ -26,7 +26,13 @@
 					<article class="pub-item">
 						<div class="year">{pub.year}</div>
 						<div class="pub-body">
-							<h4>{pub.title}</h4>
+							<h4>
+								{#if pub.url}
+									<a href={pub.url} target="_blank" rel="noopener noreferrer">{pub.title}</a>
+								{:else}
+									{pub.title}
+								{/if}
+							</h4>
 							<p class="authors">{pub.authors}</p>
 							<p class="venue">{pub.venue}</p>
 						</div>
@@ -42,7 +48,13 @@
 					<article class="pub-item">
 						<div class="year">{pub.year}</div>
 						<div class="pub-body">
-							<h4>{pub.title}</h4>
+							<h4>
+								{#if pub.url}
+									<a href={pub.url} target="_blank" rel="noopener noreferrer">{pub.title}</a>
+								{:else}
+									{pub.title}
+								{/if}
+							</h4>
 							<p class="authors">{pub.authors}</p>
 							<p class="venue">{pub.venue}</p>
 						</div>
@@ -58,7 +70,13 @@
 					<article class="pub-item thesis">
 						<div class="year">{pub.year}</div>
 						<div class="pub-body">
-							<h4>{pub.title}</h4>
+							<h4>
+								{#if pub.url}
+									<a href={pub.url} target="_blank" rel="noopener noreferrer">{pub.title}</a>
+								{:else}
+									{pub.title}
+								{/if}
+							</h4>
 							<p class="authors">{pub.authors}</p>
 							<p class="venue">{pub.venue}</p>
 							{#if pub.note}
@@ -161,6 +179,16 @@
 			font-size: 1.02rem;
 			line-height: 1.42;
 			color: var(--color--text);
+
+			a {
+				color: inherit;
+				text-decoration: none;
+
+				&:hover {
+					color: var(--color--primary);
+					text-decoration: underline;
+				}
+			}
 		}
 
 		p {

@@ -1,6 +1,5 @@
 <script lang="ts">
 	import FooterWave from '$lib/icons/footer-wave.svelte';
-	import ThemeToggle from '$lib/components/molecules/ThemeToggle.svelte';
 </script>
 
 <footer>
@@ -20,13 +19,12 @@
 				rel="noopener noreferrer">Matheus Fantinel</a
 			>.
 		</div>
-		<ThemeToggle />
 	</div>
 </footer>
 
 <style lang="scss">
 	footer {
-		height: 340px;
+		min-height: 340px;
 		width: 100%;
 		background: linear-gradient(60deg, var(--color--waves-start) 0%, var(--color--waves-end) 100%);
 		display: grid;

@@ -14,7 +14,7 @@
     "story:build": "histoire build",
     "story:preview": "histoire preview",
     "optimize-images": "image-transmutation --run --sourceFolder './static/images' --targetFolder './build/images' --inputFormats 'jpg' --inputFormats 'jpeg' --inputFormats 'png' --outputFormats 'png' --outputFormats 'webp' --outputFormats 'avif'",
-    "postbuild": "npm run optimize-images && svelte-sitemap --domain https://jgcoelho.github.io/"
+    "postbuild": "npm run optimize-images && svelte-sitemap --domain https://jgcoelho.github.io/ --ignore 404.html"
   },
   "devDependencies": {
     "@histoire/plugin-svelte": "^0.16.1",
