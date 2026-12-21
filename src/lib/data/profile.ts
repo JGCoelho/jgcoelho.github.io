@@ -5,7 +5,7 @@ export const profile = {
 	email: 'jose.coelho@ifmg.edu.br',
 	orcid: '0009-0005-1520-5564',
 	orcidUrl: 'https://orcid.org/0009-0005-1520-5564',
-	lattesUrl: 'http://lattes.cnpq.br/2949868804762852',
+	lattesUrl: 'https://lattes.cnpq.br/2949868804762852',
 	githubUrl: 'https://github.com/jgcoelho',
 	location: 'Governador Valadares, Minas Gerais, Brazil',
 	summary:
@@ -67,7 +67,7 @@ export const publications: Publication[] = [
 		type: 'Journal article',
 		year: '2024',
 		title: 'Counting roots of fully triangular polynomials over finite fields',
-		authors: 'José Gustavo Coelho',
+		authors: 'José Gustavo Coelho; Fabio Enrique Brochero Martínez',
 		venue: 'Finite Fields and Their Applications, vol. 94, 102345'
 	},
 	{
@@ -171,7 +171,7 @@ export const education: Education[] = [
 		degree: 'BSc in Mathematics',
 		institution: 'Universidade Federal de Minas Gerais (UFMG)',
 		period: '2016 – 2019',
-		details: []
+		details: ['Completed in parallel with the first year of the MSc program (2018–2019).']
 	},
 	{
 		degree: 'Summer Course (60 hours)',

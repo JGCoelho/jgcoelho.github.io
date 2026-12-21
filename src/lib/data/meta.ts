@@ -20,4 +20,4 @@ export const description =
 
 export const title = 'José Gustavo Coelho · Mathematics & Teaching';
 
-export const image = `${siteBaseUrl}/images/site-preview.png`;
+export const image = `${siteBaseUrl}images/site-preview.png`;

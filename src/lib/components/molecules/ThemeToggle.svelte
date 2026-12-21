@@ -1,10 +1,19 @@
 <script lang="ts">
 	import { theme } from '$lib/stores/theme';
 
+	const themeNames: Record<string, string> = {
+		auto: 'Auto',
+		light: 'Light',
+		dark: 'Dark'
+	};
+
+	$: currentTheme = $theme || 'auto';
+	$: currentThemeName = themeNames[currentTheme] || 'Auto';
+
 	function toggleTheme() {
-		if ($theme === 'auto') {
+		if (currentTheme === 'auto') {
 			theme.set('light');
-		} else if ($theme === 'light') {
+		} else if (currentTheme === 'light') {
 			theme.set('dark');
 		} else {
 			theme.set('auto');
@@ -12,19 +21,12 @@
 	}
 </script>
 
-<noscript>
-	<!-- Hide the theme toggle if JavaScript is disabled -->
-	<style>
-		.theme-toggle {
-			display: none !important;
-		}
-	</style>
-</noscript>
-
 <button
 	class="theme-toggle"
-	title="Toggle between light and dark theme"
-	data-theme={$theme}
+	type="button"
+	title={`Toggle color theme (current: ${currentThemeName})`}
+	aria-label={`Toggle color theme (current: ${currentThemeName})`}
+	data-theme={currentTheme}
 	on:click={toggleTheme}
 >
 	<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24">
@@ -44,11 +46,13 @@
 			<line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
 		</g>
 	</svg>
-
-	<span class="label">Auto</span>
 </button>
 
 <style lang="scss">
+	:global(html:not(.has-js)) .theme-toggle {
+		display: none;
+	}
+
 	.theme-toggle {
 		height: 24px;
 		padding: 0;
@@ -58,13 +62,8 @@
 		cursor: pointer;
 		display: flex;
 		align-items: center;
-		gap: 5px;
 
 		&:hover {
-			.label {
-				color: var(--color--primary);
-			}
-
 			#moon,
 			#sun {
 				fill: var(--color--primary);
@@ -81,17 +80,6 @@
 				}
 			}
 		}
-	}
-
-	.label {
-		transition: all 0.5s var(--ease-4);
-		text-transform: uppercase;
-		font-size: 0.6rem;
-		opacity: 0;
-		transform-origin: left;
-		transform: scaleX(0);
-		max-width: 0;
-		color: var(--color--text);
 	}
 
 	#moon,
@@ -142,13 +130,7 @@
 		@include light-icon;
 	}
 
-	[data-theme='auto'] {
-		.label {
-			opacity: 1;
-			transform: scaleX(1);
-			max-width: 30px;
-		}
-
+	.theme-toggle[data-theme='auto'] {
 		@media not all and (prefers-color-scheme: dark) {
 			@include light-icon;
 		}
@@ -158,11 +140,19 @@
 		}
 	}
 
-	[data-theme='light'] {
+	.theme-toggle[data-theme='light'] {
 		@include light-icon;
 	}
 
-	[data-theme='dark'] {
+	.theme-toggle[data-theme='dark'] {
 		@include dark-icon;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		#sun,
+		#sun-beams,
+		#moon > circle {
+			transition: none;
+		}
 	}
 </style>

@@ -49,6 +49,7 @@
 			// Avoiding a flash of light mode in case dark mode is used
 			const theme = localStorage.getItem('theme-preference') || 'auto';
 			document.firstElementChild?.setAttribute('data-theme', theme);
+			document.firstElementChild?.classList.add('has-js');
 		</script>
 
 		%sveltekit.head%
