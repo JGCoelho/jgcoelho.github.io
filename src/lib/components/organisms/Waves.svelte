@@ -63,24 +63,24 @@
 	/* Animation */
 	.parallax > use {
 		@media screen and (prefers-reduced-motion: no-preference) {
-			animation: move-forever 50s cubic-bezier(0.55, 0.5, 0.45, 0.5) infinite;
+			animation: move-forever 100s cubic-bezier(0.55, 0.5, 0.45, 0.5) infinite;
 		}
 	}
 	.parallax > use:nth-child(1) {
-		animation-delay: -4s;
-		animation-duration: 14s;
+		animation-delay: -8s;
+		animation-duration: 28s;
 	}
 	.parallax > use:nth-child(2) {
-		animation-delay: -6s;
-		animation-duration: 20s;
+		animation-delay: -12s;
+		animation-duration: 40s;
 	}
 	.parallax > use:nth-child(3) {
-		animation-delay: -8s;
-		animation-duration: 26s;
+		animation-delay: -16s;
+		animation-duration: 52s;
 	}
 	.parallax > use:nth-child(4) {
-		animation-delay: -10s;
-		animation-duration: 40s;
+		animation-delay: -20s;
+		animation-duration: 80s;
 	}
 	@keyframes move-forever {
 		0% {
