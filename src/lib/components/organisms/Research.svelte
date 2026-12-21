@@ -61,7 +61,6 @@
 
 		.section-intro {
 			margin: 0;
-			max-width: 680px;
 			color: var(--color--text-shade);
 			line-height: 1.65;
 		}

@@ -17,7 +17,6 @@
 				<Button href="mailto:{profile.email}">Email me</Button>
 				<Socials />
 			</div>
-			<p class="location">{profile.location}</p>
 		</div>
 	</div>
 </section>
@@ -82,11 +81,5 @@
 		justify-content: center;
 		flex-wrap: wrap;
 		gap: 14px;
-	}
-
-	.location {
-		margin: 20px 0 0;
-		font-size: 0.82rem;
-		color: var(--color--text-shade);
 	}
 </style>

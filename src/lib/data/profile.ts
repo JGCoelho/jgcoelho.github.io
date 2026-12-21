@@ -7,7 +7,6 @@ export const profile = {
 	orcidUrl: 'https://orcid.org/0009-0005-1520-5564',
 	lattesUrl: 'https://lattes.cnpq.br/2949868804762852',
 	githubUrl: 'https://github.com/jgcoelho',
-	location: 'Governador Valadares, Minas Gerais, Brazil',
 	summary:
 		'I am a mathematician and educator with a PhD in Mathematics from the Universidade Federal de Minas Gerais (UFMG). My research sits at the intersection of algebra, finite fields, number theory, and applications to coding theory and cryptography. I am currently exploring error-correcting codes in digital applications, as well as the use of codes as tools for studying algebraic objects. I teach at the Instituto Federal de Minas Gerais (IFMG), Campus Governador Valadares, and remain committed to both rigorous research and accessible, thoughtful mathematics teaching.',
 	researchStatement:
