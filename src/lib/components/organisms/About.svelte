@@ -1,87 +1,145 @@
-<script>
-	import SparklingHighlight from '$lib/components/molecules/SparklingHighlight.svelte';
+<script lang="ts">
 	import Socials from '$lib/components/molecules/Socials.svelte';
-	import Image from '../atoms/Image.svelte';
+	import { profile } from '$lib/data/profile';
 </script>
 
-<section id="about">
-	<div class="info">
-		<h2>
-			This is a catchy headline that
-			<SparklingHighlight color="secondary">sparkles!</SparklingHighlight>
-		</h2>
-		<p>
-			Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatum velit voluptatibus commodi
-			autem provident quam labore, libero beatae praesentium voluptate?
-		</p>
-		<div class="socials">
-			<span>Socials:</span>
-			<Socials />
+<section id="about" class="about">
+	<div class="container">
+		<div class="section-heading">
+			<p class="kicker">About</p>
+			<h2>Mathematics, teaching, and research with purpose</h2>
 		</div>
-	</div>
-	<div class="image">
-		<Image
-			src="/images/sample-image.png"
-			alt="Sample for the static template"
-		/>
+
+		<div class="about-grid">
+			<div class="narrative">
+				<p>{profile.summary}</p>
+				<p>{profile.researchStatement}</p>
+				<div class="profiles">
+					<span>Profiles</span>
+					<Socials />
+				</div>
+			</div>
+
+			<aside class="facts-card" aria-label="Academic profile at a glance">
+				<h3>At a glance</h3>
+				<dl>
+					<div>
+						<dt>Current position</dt>
+						<dd>Professor of Higher Education (Substitute), IFMG — Campus Governador Valadares</dd>
+					</div>
+					<div>
+						<dt>Doctorate</dt>
+						<dd>PhD in Mathematics, UFMG (2024)</dd>
+					</div>
+					<div>
+						<dt>Research areas</dt>
+						<dd>Algebra · Finite fields · Number theory · Coding theory · Cryptography</dd>
+					</div>
+					<div>
+						<dt>Languages</dt>
+						<dd>{profile.languages}</dd>
+					</div>
+				</dl>
+			</aside>
+		</div>
 	</div>
 </section>
 
 <style lang="scss">
 	@import '$lib/scss/breakpoints.scss';
 
-	#about {
-		position: relative;
+	.about {
+		padding: 42px 0 60px;
+	}
+
+	.section-heading {
+		margin-bottom: 28px;
+
+		.kicker {
+			margin: 0 0 6px;
+			color: var(--color--accent);
+			font-size: 0.78rem;
+			font-weight: 700;
+			letter-spacing: 0.12em;
+			text-transform: uppercase;
+		}
+
+		h2 {
+			margin: 0;
+			max-width: 720px;
+			color: var(--color--text);
+		}
+	}
+
+	.about-grid {
 		display: grid;
-		grid-template-columns: 500px 250px;
-		align-items: center;
-		justify-content: space-between;
-		padding-bottom: 50px;
+		grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.85fr);
+		gap: 32px;
+		align-items: start;
 
-		@include for-phone-only {
+		@include for-tablet-portrait-down {
 			grid-template-columns: 1fr;
-			justify-items: center;
-			gap: 20px;
+		}
+	}
+
+	.narrative {
+		p {
+			margin: 0 0 16px;
+			line-height: 1.72;
+			color: var(--color--text-shade);
 		}
 
-		.info {
-			display: flex;
-			flex-direction: column;
-			gap: 10px;
-			h2 {
-				@include for-phone-only {
-					text-align: center;
-				}
-			}
-
-			p {
-				@include for-phone-only {
-					text-align: justify;
-				}
-			}
-
-			@include for-phone-only {
-				gap: 20px;
-			}
-		}
-
-		.socials {
+		.profiles {
+			margin-top: 22px;
 			display: flex;
 			align-items: center;
-			gap: 15px;
+			flex-wrap: wrap;
+			gap: 12px;
 
-			@include for-phone-only {
-				justify-content: center;
-				margin-bottom: 10px;
-				span {
-					display: none;
-				}
+			> span {
+				font-size: 0.82rem;
+				font-weight: 700;
+				text-transform: uppercase;
+				letter-spacing: 0.08em;
+				color: var(--color--text-shade);
 			}
 		}
+	}
 
-		.image {
-			width: 220px;
-			height: 220px;
+	.facts-card {
+		padding: 24px;
+		border-radius: 16px;
+		background: var(--color--card-background);
+		border: 1px solid rgba(var(--color--primary-rgb), 0.16);
+		box-shadow: var(--card-shadow);
+
+		h3 {
+			margin: 0 0 16px;
+			font-size: 1.1rem;
+			color: var(--color--primary);
+		}
+
+		dl {
+			margin: 0;
+			display: flex;
+			flex-direction: column;
+			gap: 14px;
+		}
+
+		dt {
+			margin-bottom: 3px;
+			font-size: 0.72rem;
+			font-weight: 700;
+			letter-spacing: 0.09em;
+			text-transform: uppercase;
+			color: var(--color--accent);
+		}
+
+		dd {
+			margin: 0;
+			font-size: 0.9rem;
+			line-height: 1.5;
+			color: var(--color--text);
 		}
 	}
 </style>

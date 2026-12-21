@@ -1,8 +1,7 @@
-<script>
+<script lang="ts">
 	import FooterWave from '$lib/icons/footer-wave.svelte';
 	import Socials from '$lib/components/molecules/Socials.svelte';
 	import ThemeToggle from '$lib/components/molecules/ThemeToggle.svelte';
-	import RssLink from '$lib/components/atoms/RssLink.svelte';
 </script>
 
 <footer>
@@ -11,21 +10,19 @@
 	</div>
 	<div class="content">
 		<div class="copyright">
-			This template was built by <a
+			© {new Date().getFullYear()} José Gustavo Coelho · Mathematics, research & teaching
+		</div>
+		<div class="credits">
+			Built with <a href="https://kit.svelte.dev/" target="_blank" rel="noopener noreferrer"
+				>SvelteKit</a
+			>; based on a template by <a
 				href="https://fantinel.dev?utm_source=site-template"
 				target="_blank"
 				rel="noopener noreferrer">Matheus Fantinel</a
 			>.
 		</div>
-		<div class="credits">
-			Powered by <a href="https://kit.svelte.dev/" target="_blank" rel="noopener noreferrer"
-				>SvelteKit</a
-			>. Icons by
-			<a href="https://iconoir.com/" target="_blank" rel="noopener noreferrer">Iconoir</a>.
-		</div>
 		<div class="socials">
 			<Socials />
-			<RssLink />
 			<ThemeToggle />
 		</div>
 	</div>
@@ -47,6 +44,7 @@
 			gap: 15px;
 			font-weight: 600;
 			text-align: center;
+			padding: 0 20px;
 
 			.credits {
 				font-weight: 400;
@@ -57,13 +55,15 @@
 			.socials {
 				display: flex;
 				align-items: center;
+				flex-wrap: wrap;
+				justify-content: center;
 				gap: 20px;
 			}
 		}
 
 		a {
 			&:hover {
-				filter: drop-shadow(0px 0px 3px var(--color--primary));
+				color: var(--color--accent);
 			}
 		}
 	}

@@ -1,19 +1,27 @@
 <script lang="ts">
 	import Logo from '$lib/components/atoms/Logo.svelte';
 	import ThemeToggle from '$lib/components/molecules/ThemeToggle.svelte';
-	import RssLink from '$lib/components/atoms/RssLink.svelte';
 
 	export let showBackground = false;
+
+	const links = [
+		{ href: '/#about', label: 'About' },
+		{ href: '/#research', label: 'Research' },
+		{ href: '/#publications', label: 'Publications' },
+		{ href: '/#teaching', label: 'Teaching' },
+		{ href: '/#contact', label: 'Contact' }
+	];
 </script>
 
 <header class:has-background={showBackground}>
 	<nav class="container">
-		<a class="logo" href="/" aria-label="Site logo">
+		<a class="logo" href="/" aria-label="José Gustavo Coelho — home">
 			<Logo />
 		</a>
 		<div class="links">
-			<a href="/blog">Blog</a>
-			<RssLink />
+			{#each links as link}
+				<a href={link.href}>{link.label}</a>
+			{/each}
 			<ThemeToggle />
 		</div>
 	</nav>
@@ -24,10 +32,11 @@
 
 	header {
 		position: relative;
-		padding: 30px 0;
+		z-index: 5;
+		padding: 26px 0;
 
 		@include for-phone-only {
-			padding: 20px 0;
+			padding: 18px 0;
 		}
 
 		&.has-background {
@@ -41,20 +50,17 @@
 		.container {
 			display: flex;
 			align-items: center;
-			gap: 30px;
-
-			@include for-phone-only {
-				.links {
-					a {
-						display: none;
-					}
-				}
-			}
+			justify-content: space-between;
+			gap: 24px;
+			flex-wrap: wrap;
 		}
 
 		.logo {
 			height: 44px;
-			flex: 1;
+			flex: 0 0 auto;
+			display: flex;
+			align-items: center;
+			text-decoration: none;
 		}
 
 		a {
@@ -65,14 +71,42 @@
 			display: flex;
 			align-items: center;
 			justify-content: flex-end;
-			gap: 30px;
+			flex-wrap: wrap;
+			gap: 8px 22px;
 
 			a {
+				font-size: 0.86rem;
+				font-weight: 600;
 				text-decoration: none;
+				position: relative;
+
+				&::after {
+					content: '';
+					position: absolute;
+					left: 0;
+					right: 0;
+					bottom: -4px;
+					height: 2px;
+					background: var(--color--secondary);
+					transform: scaleX(0);
+					transform-origin: left;
+					transition: transform 0.2s ease;
+				}
 
 				&:hover {
-					color: var(--color--primary);
-					filter: drop-shadow(0px 0px 3px var(--color--primary));
+					color: var(--color--accent);
+
+					&::after {
+						transform: scaleX(1);
+					}
+				}
+			}
+
+			@include for-phone-only {
+				gap: 8px 14px;
+
+				a {
+					font-size: 0.78rem;
 				}
 			}
 		}
