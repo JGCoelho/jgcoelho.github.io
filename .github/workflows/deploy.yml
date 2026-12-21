@@ -46,12 +46,49 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     permissions:
+      actions: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Wait for legacy Pages build to finish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import time
+          import urllib.request
+
+          repo = os.environ['GITHUB_REPOSITORY']
+          sha = os.environ['GITHUB_SHA']
+          headers = {
+              'Authorization': f"Bearer {os.environ['GH_TOKEN']}",
+              'Accept': 'application/vnd.github+json',
+          }
+
+          for _ in range(30):
+              req = urllib.request.Request(
+                  f'https://api.github.com/repos/{repo}/actions/runs?per_page=20',
+                  headers=headers,
+              )
+              data = json.load(urllib.request.urlopen(req))
+              legacy = [
+                  run
+                  for run in data.get('workflow_runs', [])
+                  if run.get('name') == 'pages build and deployment'
+                  and run.get('head_sha') == sha
+              ]
+              if not legacy or all(run.get('status') == 'completed' for run in legacy):
+                  break
+              time.sleep(5)
+          else:
+              print('Timed out waiting for legacy Pages build; continuing with deploy.')
+          PY
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
