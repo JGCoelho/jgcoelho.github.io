@@ -8,9 +8,9 @@ export const profile = {
 	lattesUrl: 'https://lattes.cnpq.br/2949868804762852',
 	githubUrl: 'https://github.com/jgcoelho',
 	summary:
-		'I am a mathematician and educator with a PhD in Mathematics from the Universidade Federal de Minas Gerais (UFMG). My research sits at the intersection of algebra, finite fields, number theory, and applications to coding theory and cryptography. I am currently exploring error-correcting codes in digital applications, as well as the use of codes as tools for studying algebraic objects. I teach at the Instituto Federal de Minas Gerais (IFMG), Campus Governador Valadares, and remain committed to both rigorous research and accessible, thoughtful mathematics teaching.',
+		'I am a mathematician and educator with a PhD in Mathematics from the Universidade Federal de Minas Gerais (UFMG). I teach at the Instituto Federal de Minas Gerais (IFMG), Campus Governador Valadares, and am committed to balancing rigorous research with clear, accessible mathematics instruction.',
 	researchStatement:
-		'My work explores the arithmetic of finite fields and the algebraic structures that connect number theory, coding theory, and cryptography. I am particularly interested in Diophantine equations over finite fields, Gauss sums, polynomial root counting, and the weight distribution of cyclic codes. I am also exploring error-correcting codes with an eye toward reliable digital applications, and the use of codes as a lens for studying algebraic objects.',
+		'My research sits at the intersection of algebra, finite fields, number theory, and their applications to coding theory and cryptography. In particular, I study Diophantine equations over finite fields, Gauss sums, polynomial root counting, and the weight distribution of cyclic codes. I am also exploring error-correcting codes both for reliable digital applications and as a lens for investigating underlying algebraic structures.',
 	languages: 'Portuguese (native) · English (advanced/fluent)'
 };
 

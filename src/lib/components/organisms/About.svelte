@@ -87,6 +87,8 @@
 			margin: 0 0 16px;
 			line-height: 1.72;
 			color: var(--color--text-shade);
+			text-align: justify;
+			hyphens: auto;
 		}
 
 		.profiles {
