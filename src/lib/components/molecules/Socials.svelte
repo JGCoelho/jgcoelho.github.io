@@ -3,8 +3,8 @@
 </script>
 
 <div class="socials">
-	<a href="mailto:{profile.email}" title="Send an email">
-		Email
+	<a href={profile.githubUrl} target="_blank" rel="noopener noreferrer" title="GitHub profile">
+		GitHub
 	</a>
 	<a href={profile.orcidUrl} target="_blank" rel="noopener noreferrer" title="ORCID profile">
 		ORCID

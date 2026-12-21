@@ -6,11 +6,12 @@ export const profile = {
 	orcid: '0009-0005-1520-5564',
 	orcidUrl: 'https://orcid.org/0009-0005-1520-5564',
 	lattesUrl: 'http://lattes.cnpq.br/2949868804762852',
+	githubUrl: 'https://github.com/jgcoelho',
 	location: 'Governador Valadares, Minas Gerais, Brazil',
 	summary:
-		'I am a mathematician and educator with a PhD in Mathematics from the Universidade Federal de Minas Gerais (UFMG). My research sits at the intersection of algebra, finite fields, number theory, and applications to coding theory and cryptography. I currently teach at the Instituto Federal de Minas Gerais (IFMG), Campus Governador Valadares, and I remain committed to both rigorous research and accessible, thoughtful mathematics teaching.',
+		'I am a mathematician and educator with a PhD in Mathematics from the Universidade Federal de Minas Gerais (UFMG). My research sits at the intersection of algebra, finite fields, number theory, and applications to coding theory and cryptography. I am currently exploring error-correcting codes in digital applications, as well as the use of codes as tools for studying algebraic objects. I teach at the Instituto Federal de Minas Gerais (IFMG), Campus Governador Valadares, and remain committed to both rigorous research and accessible, thoughtful mathematics teaching.',
 	researchStatement:
-		'My work explores the arithmetic of finite fields and the algebraic structures that connect number theory, coding theory, and cryptography. I am particularly interested in Diophantine equations over finite fields, Gauss sums, polynomial root counting, and the weight distribution of cyclic codes.',
+		'My work explores the arithmetic of finite fields and the algebraic structures that connect number theory, coding theory, and cryptography. I am particularly interested in Diophantine equations over finite fields, Gauss sums, polynomial root counting, and the weight distribution of cyclic codes. I am also exploring error-correcting codes with an eye toward reliable digital applications, and the use of codes as a lens for studying algebraic objects.',
 	languages: 'Portuguese (native) · English (advanced/fluent)'
 };
 
@@ -30,10 +31,10 @@ export const researchAreas: ResearchArea[] = [
 		accent: 'olive'
 	},
 	{
-		title: 'Coding Theory & Cryptography',
+		title: 'Coding Theory & Applications',
 		description:
-			'Cyclic codes, weight distributions, low-weight codewords, and the use of algebraic and number-theoretic tools in cryptographic settings.',
-		tags: ['Cyclic codes', 'Weight distribution', 'Cryptography'],
+			'Error-correcting codes in digital applications, algebraic coding theory, and the use of codes to investigate algebraic objects. Current work also touches weight distributions, cyclic codes, and cryptographic applications.',
+		tags: ['Error-correcting codes', 'Digital applications', 'Algebraic objects', 'Cryptography'],
 		accent: 'pink'
 	},
 	{

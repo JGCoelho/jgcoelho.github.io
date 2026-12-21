@@ -1,19 +1,19 @@
 {
-	"name": "SvelteKit Static Blog Template",
-	"short_name": "SvelteKit Template",
+	"name": "José Gustavo Coelho — Mathematics & Teaching",
+	"short_name": "J. G. Coelho",
 	"icons": [
 		{
-			"src": "/favicons/android-chrome-192x192.png",
+			"src": "android-chrome-192x192.png",
 			"sizes": "192x192",
 			"type": "image/png"
 		},
 		{
-			"src": "/favicons/android-chrome-512x512.png",
+			"src": "android-chrome-512x512.png",
 			"sizes": "512x512",
 			"type": "image/png"
 		}
 	],
-	"theme_color": "#f9f6fe",
-	"background_color": "#f9f6fe",
+	"theme_color": "#6B6228",
+	"background_color": "#FBF6F0",
 	"display": "standalone"
 }

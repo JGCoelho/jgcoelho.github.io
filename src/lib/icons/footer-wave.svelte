@@ -1,15 +1,83 @@
 <svg
 	width="100%"
 	height="120"
-	viewBox="0 0 1440 120"
-	fill="none"
-	style="transform: scale(-1,-1)"
+	viewBox="0 24 150 28"
+	preserveAspectRatio="none"
+	shape-rendering="auto"
 	xmlns="http://www.w3.org/2000/svg"
-	preserveAspectRatio="xMidYMid slice"
+	xmlns:xlink="http://www.w3.org/1999/xlink"
 	class="footer__wave"
+	aria-hidden="true"
 >
-	<path
-		d="M0 0L48 8.875C96 17.9167 192 35.4167 288 53.3333C384 71.25 480 88.75 576 82.2083C672 75.4167 768 44.5833 864 26.6667C960 8.75 1056 4.58333 1152 11.125C1248 17.9167 1344 35.4167 1392 44.4583L1440 53.3333V120H1392C1344 120 1248 120 1152 120C1056 120 960 120 864 120C768 120 672 120 576 120C480 120 384 120 288 120C192 120 96 120 48 120H0V0Z"
-		fill="var(--body-background-color)"
-	/>
+	<defs>
+		<path
+			id="footer-gentle-wave"
+			d="M-160 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z"
+		/>
+	</defs>
+	<g class="parallax">
+		<use
+			xlink:href="#footer-gentle-wave"
+			x="48"
+			y="0"
+			fill="rgba(var(--color--page-background-rgb), 0.7)"
+		/>
+		<use
+			xlink:href="#footer-gentle-wave"
+			x="48"
+			y="3"
+			fill="rgba(var(--color--page-background-rgb), 0.5)"
+		/>
+		<use
+			xlink:href="#footer-gentle-wave"
+			x="48"
+			y="5"
+			fill="rgba(var(--color--page-background-rgb), 0.3)"
+		/>
+		<use
+			xlink:href="#footer-gentle-wave"
+			x="48"
+			y="7"
+			fill="var(--color--page-background)"
+		/>
+	</g>
 </svg>
+
+<style lang="scss">
+	.footer__wave {
+		display: block;
+		transform: scale(-1, -1);
+	}
+
+	.parallax > use {
+		@media screen and (prefers-reduced-motion: no-preference) {
+			animation: move-forever 25s cubic-bezier(0.55, 0.5, 0.45, 0.5) infinite;
+		}
+	}
+
+	.parallax > use:nth-child(1) {
+		animation-delay: -2s;
+		animation-duration: 7s;
+	}
+	.parallax > use:nth-child(2) {
+		animation-delay: -3s;
+		animation-duration: 10s;
+	}
+	.parallax > use:nth-child(3) {
+		animation-delay: -4s;
+		animation-duration: 13s;
+	}
+	.parallax > use:nth-child(4) {
+		animation-delay: -5s;
+		animation-duration: 20s;
+	}
+
+	@keyframes move-forever {
+		0% {
+			transform: translate3d(-90px, 0, 0);
+		}
+		100% {
+			transform: translate3d(85px, 0, 0);
+		}
+	}
+</style>
