@@ -1,4 +1,3 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-	<circle cx="32" cy="32" r="30" fill="#6B6228"/>
-	<text x="32" y="33.5" text-anchor="middle" dominant-baseline="middle" font-family="Georgia, 'Times New Roman', serif" font-size="27" font-weight="700" letter-spacing="-0.5" fill="#FFFDF9">JG</text>
+	<path d="M32 4 L40 23 L61 24 L45 38 L50 59 L32 47 L14 59 L19 38 L3 24 L24 23 Z" fill="#000"/>
 </svg>
